@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}SecureNet AI - Network Intrusion Detection{% endblock %}
+{% block content %}
+<section class="hero">
+  <span class="pill"><svg><use href="#chip"/></svg> CNN-LSTM Powered Security</span>
+  <h1>Detect Cyber Attacks<br><em>Before They Strike</em></h1>
+  <p>Advanced CNN-LSTM deep learning models for real-time network intrusion detection
+     with {{ accuracy }}% accuracy across {{ classes }} traffic types</p>
+  <div class="actions">
+    <a class="button warm" href="{{ url_for('dashboard') }}">Start Monitoring &rarr;</a>
+    <a class="button ghost" href="#capabilities">Learn More</a>
+  </div>
+  <dl class="facts">
+    <div><dt>{{ classes }}</dt><dd>Traffic Types</dd></div>
+    <div><dt>{{ accuracy }}%</dt><dd>Accuracy</dd></div>
+    <div><dt>CNN-LSTM</dt><dd>Deep Learning</dd></div>
+    <div><dt>Real-time</dt><dd>Detection</dd></div>
+  </dl>
+</section>
+<section class="capabilities" id="capabilities">
+  <h2>Attack Detection Capabilities</h2>
+  <p>Comprehensive threat identification across multiple attack vectors</p>
+  <div class="wrap grid four">
+    {% for icon, tone, name, text, level in [
+      ("server", "dark", "DoS/DDoS", "Detect distributed denial of service attacks targeting network infrastructure", "High Priority"),
+      ("search", "rose", "Port Scanning", "Identify reconnaissance attempts and network enumeration activities", "Medium Priority"),
+      ("key", "teal", "Brute Force", "Monitor SSH, FTP, and web login brute force attack attempts", "High Priority"),
+      ("bug", "olive", "Web Attacks", "Detect SQL injection, XSS, and other web application exploits", "Critical Priority")] %}
+    <article class="card">
+      <span class="icon {{ tone }}"><svg><use href="#{{ icon }}"/></svg></span>
+      <h3>{{ name }}</h3><p>{{ text }}</p><small>{{ level }}</small>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

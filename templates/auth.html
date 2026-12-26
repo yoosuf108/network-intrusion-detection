@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% set new = mode == "register" %}
+{% block title %}{{ "Create account" if new else "Sign in" }} - SecureNet AI{% endblock %}
+{% block body %}plain{% endblock %}
+{% block content %}
+<form class="card auth" method="post" action="{{ url_for(mode) }}">
+  <h1>{{ "Create your account" if new else "Sign in" }}</h1>
+  {% for message in get_flashed_messages() %}<p class="error" role="alert">{{ message }}</p>{% endfor %}
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% if new %}<label>Name <input name="name" maxlength="80" autocomplete="name" value="{{ request.form.name }}" required></label>{% endif %}
+  <label>Email <input name="email" type="email" autocomplete="email" value="{{ request.form.email }}" required></label>
+  <label>Password <input name="password" type="password" {% if new %}minlength="8" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %} required></label>
+  {% if new %}<small>At least 8 characters.</small>{% endif %}
+  <button class="button">{{ "Create account" if new else "Sign in" }}</button>
+  <p>{% if new %}Already registered? <a href="{{ url_for('login') }}">Sign in</a>
+     {% else %}No account yet? <a href="{{ url_for('register') }}">Create one</a>{% endif %}</p>
+</form>
+{% endblock %}
