@@ -1,0 +1,102 @@
+{
+  "Decision Tree": {
+    "accuracy": 99.61,
+    "macro_precision": 70.29,
+    "macro_recall": 82.84,
+    "macro_f1": 74.34,
+    "attack_precision": 98.24,
+    "attack_recall": 99.82,
+    "attack_f1": 99.02,
+    "false_positive_rate": 0.37,
+    "normal_vs_attack_matrix": [
+      [
+        394937,
+        1450
+      ],
+      [
+        149,
+        81114
+      ]
+    ]
+  },
+  "SVM": {
+    "accuracy": 97.96,
+    "macro_precision": 52.46,
+    "macro_recall": 83.7,
+    "macro_f1": 57.95,
+    "attack_precision": 91.6,
+    "attack_recall": 97.5,
+    "attack_f1": 94.46,
+    "false_positive_rate": 1.83,
+    "normal_vs_attack_matrix": [
+      [
+        389117,
+        7270
+      ],
+      [
+        2031,
+        79232
+      ]
+    ]
+  },
+  "ANN": {
+    "accuracy": 99.13,
+    "macro_precision": 63.45,
+    "macro_recall": 83.79,
+    "macro_f1": 68.6,
+    "attack_precision": 96.34,
+    "attack_recall": 99.23,
+    "attack_f1": 97.76,
+    "false_positive_rate": 0.77,
+    "normal_vs_attack_matrix": [
+      [
+        393326,
+        3061
+      ],
+      [
+        628,
+        80635
+      ]
+    ]
+  },
+  "CNN (only)": {
+    "accuracy": 99.36,
+    "macro_precision": 73.66,
+    "macro_recall": 83.62,
+    "macro_f1": 74.53,
+    "attack_precision": 97.96,
+    "attack_recall": 98.77,
+    "attack_f1": 98.37,
+    "false_positive_rate": 0.42,
+    "normal_vs_attack_matrix": [
+      [
+        394718,
+        1669
+      ],
+      [
+        996,
+        80267
+      ]
+    ]
+  },
+  "CNN-LSTM": {
+    "accuracy": 99.61,
+    "macro_precision": 72.59,
+    "macro_recall": 84.63,
+    "macro_f1": 77.0,
+    "attack_precision": 98.38,
+    "attack_recall": 99.7,
+    "attack_f1": 99.04,
+    "false_positive_rate": 0.34,
+    "normal_vs_attack_matrix": [
+      [
+        395055,
+        1332
+      ],
+      [
+        244,
+        81019
+      ]
+    ]
+  }
+}

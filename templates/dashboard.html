@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Network Monitoring Dashboard - SecureNet AI{% endblock %}
+{% block body %}plain{% endblock %}
+{% block tagline %}Network Monitoring{% endblock %}
+{% block nav %}
+<span class="state" id="state">System Idle</span>
+<form method="post" action="{{ url_for('logout') }}">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Sign Out</button>
+</form>
+{% endblock %}
+{% block content %}
+<div class="wrap dashboard">
+  <h1>Network Intrusion Detection Dashboard</h1>
+  <p>Real-time monitoring and threat analysis powered by CNN-LSTM models</p>
+  <div class="grid four">
+    {% for icon, tone, id, value, name, text in [
+      ("shield", "dark", "total", "0", "Total Detections", "Flows analysed in this log"),
+      ("alert", "rose", "threats", "0", "Active Threats", "High confidence attacks"),
+      ("chip", "olive", "accuracy", accuracy ~ "%", "Model Accuracy", "CNN-LSTM on unseen test data"),
+      ("clock", "teal", "time", "00:00", "Monitoring Time", "Session duration")] %}
+    <article class="card stat {{ tone }}-text">
+      <div><span class="icon {{ tone }}"><svg><use href="#{{ icon }}"/></svg></span><strong id="{{ id }}">{{ value }}</strong></div>
+      <h3>{{ name }}</h3><p>{{ text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="grid control">
+    <section class="card">
+      <div class="row"><h2>Simulation Control</h2>
+        <label>Alert Threshold: <input type="range" id="threshold" min="50" max="99" value="80"> <output id="threshold-value">80%</output></label></div>
+      <div class="buttons">
+        <button class="button start" id="start">&#9654; Start Simulation</button>
+        <button class="button stop" id="stop" disabled>&#9632; Stop Simulation</button>
+      </div>
+      <div class="notice" aria-live="polite"><b>Simulation Status</b><p id="message">Press Start to replay network traffic.</p><p id="email"></p></div>
+    </section>
+    <section class="card"><h2>Attack Distribution</h2><div class="chart"><canvas id="chart" aria-label="Share of each traffic type"></canvas></div></section>
+  </div>
+  <section class="card log">
+    <div class="row"><h2>Real-time Detection Log</h2><button class="button soft" id="clear">Clear Log</button></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Timestamp</th><th>Source IP</th><th>Dest IP</th><th>Attack Type</th><th>Confidence</th><th>Status</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="6">No traffic analysed yet.</td></tr></tbody>
+    </table></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='chart.min.js') }}"></script>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,12 @@
+# Private: passwords, keys and accounts
+.env
+.secret_key
+*.db
+*.db-*
+
+# Too large or recreated on each computer
+myenv/
+dataset/
+__pycache__/
+.pytest_cache/
+.DS_Store
